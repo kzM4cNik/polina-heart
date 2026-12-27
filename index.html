@@ -56,7 +56,7 @@ html,body{height:100%;background:#000;overflow:hidden;color:#fff;cursor:pointer;
 </div></div>
 <div id="love" class="scr"><svg id="h" viewBox="0 45 592 500" role="img" aria-label="Сердце из слов «я тебя люблю» на разных языках"></svg><div id="cap" aria-live="polite"></div></div>
 <!-- Официальный отрывок 30 секунд из Apple Music, играет прямо с их сервера -->
-<audio id="au" preload="auto" loop src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7c/23/1c7c2380-21be-b95e-99b7-7e7e7f2c86e1/mzaf_4986710177623944498.plus.aac.p.m4a"></audio>
+<audio id="au" preload="auto" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7c/23/1c7c2380-21be-b95e-99b7-7e7e7f2c86e1/mzaf_4986710177623944498.plus.aac.p.m4a#t=14.4"></audio>
 <div id="song"><a href="https://music.apple.com/us/album/angel-radio-edit/816331899?i=816332198" target="_blank" rel="noopener">♪ Massive Attack — Angel · Apple Music</a></div>
 <script>
 // Подпись под сердцем: меняй здесь
@@ -67,6 +67,14 @@ const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
 function tgReady(){const t=window.Telegram&&Telegram.WebApp;if(!t)return;try{t.ready();t.expand();t.setHeaderColor("#000000");t.setBackgroundColor("#000000");t.disableVerticalSwipes&&t.disableVerticalSwipes()}catch(e){}}
 
 tgReady();
+// Песня: до нажатия тишина, после нажатия сразу «love you, love you», дальше этот кусок по кругу
+const CHORUS=14.4;
+function playFromChorus(){
+  const au=$("au"),seek=()=>{if(Math.abs(au.currentTime-CHORUS)>.05)au.currentTime=CHORUS};
+  if(au.readyState>=1)seek();else au.addEventListener("loadedmetadata",seek,{once:true});
+  au.addEventListener("ended",()=>{au.currentTime=CHORUS;au.play().catch(()=>{})});
+  return au.play();
+}
 let ready=false,opened=false;
 (async()=>{
   try{await Promise.race([document.fonts.load('500 16px "Fira Code"','[сt'),wait(1200)])}catch(e){}
@@ -78,7 +86,7 @@ let ready=false,opened=false;
   await wait(2500);$("btn").classList.add("hot");
 })();
 addEventListener("click",()=>{if(!ready||opened)return;opened=true;$("btn").classList.add("hot");
-  const au=$("au");au.currentTime=0;au.volume=.8;au.play().then(()=>$("song").classList.add("on")).catch(()=>{});
+  playFromChorus().then(()=>$("song").classList.add("on")).catch(()=>{});
   $("con").style.opacity=0;$("con").style.pointerEvents="none";$("love").classList.add("on");heart()});
 
 const words=[];
