@@ -8,7 +8,7 @@
 <title>кое-что важное 🤍</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
-<script async src="https://telegram.org/js/telegram-web-app.js" onload="tgReady()"></script>
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="window.tgReady&&tgReady()"></script>
 <style>
 :root{--w:min(100vw,520px);--u:calc(var(--w)/480)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -52,6 +52,7 @@ const ROWS=[[["Ich liebe dich",80,87],["Ti amo",180,36],["Σ' αγαπώ",374,52
 const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
 function tgReady(){const t=window.Telegram&&Telegram.WebApp;if(!t)return;try{t.ready();t.expand();t.setHeaderColor("#000000");t.setBackgroundColor("#000000");t.disableVerticalSwipes&&t.disableVerticalSwipes()}catch(e){}}
 
+tgReady();
 let ready=false,opened=false;
 (async()=>{
   try{await Promise.race([document.fonts.load('500 16px "Fira Code"','[сt'),wait(1200)])}catch(e){}
