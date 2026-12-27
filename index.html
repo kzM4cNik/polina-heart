@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>кое-что важное 🤍</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kzm4cnik.github.io/polina-heart/">
+<meta property="og:site_name" content="для тебя">
+<meta property="og:title" content="Секретное сообщение 🔒">
+<meta property="og:description" content="нажми, чтобы открыть">
+<meta property="og:image" content="https://kzm4cnik.github.io/polina-heart/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.tgReady&&tgReady()"></script>
@@ -33,6 +42,9 @@ html,body{height:100%;background:#000;overflow:hidden;color:#fff;cursor:pointer;
 #love text{font-family:Arial,"Noto Sans","Noto Sans KR","Noto Sans SC","Noto Sans Thai","Noto Sans Devanagari",sans-serif;font-weight:700;text-anchor:middle;fill:#d13b3b;opacity:0}
 #cap{height:calc(84*var(--u));margin-top:calc(14*var(--u));text-align:center;font:500 calc(19*var(--u))/1.6 "Fira Code",Menlo,Consolas,monospace;white-space:pre-line;text-shadow:0 0 12px #e0355a}
 #cap b{color:#ff4d6d;font-weight:700;font-size:calc(24*var(--u))}
+#song{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font:400 12px "Fira Code",Menlo,Consolas,monospace;opacity:0;transition:opacity 1.5s;pointer-events:none}
+#song.on{opacity:1;pointer-events:auto}
+#song a{color:#8a8a8a;text-decoration:none;padding:8px}
 </style>
 </head>
 <body>
@@ -44,6 +56,9 @@ html,body{height:100%;background:#000;overflow:hidden;color:#fff;cursor:pointer;
 <div class="hint late">(или просто нажми в любом месте)</div>
 </div></div>
 <div id="love" class="scr"><svg id="h" viewBox="0 45 592 500" role="img" aria-label="Сердце из слов «я тебя люблю» на разных языках"></svg><div id="cap" aria-live="polite"></div></div>
+<!-- Официальный отрывок 30 секунд из Apple Music, играет прямо с их сервера -->
+<audio id="au" preload="auto" loop src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7c/23/1c7c2380-21be-b95e-99b7-7e7e7f2c86e1/mzaf_4986710177623944498.plus.aac.p.m4a"></audio>
+<div id="song"><a href="https://music.apple.com/us/album/angel-radio-edit/816331899?i=816332198" target="_blank" rel="noopener">♪ Massive Attack — Angel · Apple Music</a></div>
 <script>
 // Подпись под сердцем: меняй здесь
 const CAPTION=["Любимой жене","Полиночка моя :3"];
@@ -64,6 +79,7 @@ let ready=false,opened=false;
   await wait(2500);$("btn").classList.add("hot");
 })();
 addEventListener("click",()=>{if(!ready||opened)return;opened=true;$("btn").classList.add("hot");
+  const au=$("au");au.currentTime=0;au.volume=.8;au.play().then(()=>$("song").classList.add("on")).catch(()=>{});
   $("con").style.opacity=0;$("con").style.pointerEvents="none";$("love").classList.add("on");heart()});
 
 const words=[];
@@ -96,7 +112,7 @@ function order(){
 const RED="#d13b3b";
 async function heart(){
   if(!words.length)build();
-  const end=Math.max(...words.map(w=>w.at))+1300;
+  const end=Math.max(...words.map(w=>w.at))+1300;window.heartEnd=end;
   for(let first=true;;first=false){
     for(const w of words)w.a=w.t.animate([{opacity:0,fill:"#fff"},{opacity:1,fill:"#fff",offset:.3},{opacity:1,fill:"#fff",offset:.55},{opacity:1,fill:RED}],{duration:1300,delay:w.at,fill:"both"});
     await wait(end);
