@@ -69,6 +69,8 @@ function tgReady(){const t=window.Telegram&&Telegram.WebApp;if(!t)return;try{t.r
 tgReady();
 // Песня: до нажатия тишина, после нажатия сразу «love you, love you», дальше этот кусок по кругу
 const CHORUS=14.4;
+// Скорость сердца: больше число — медленнее появляется
+const SLOW=1.8;
 function playFromChorus(){
   const au=$("au"),seek=()=>{if(Math.abs(au.currentTime-CHORUS)>.05)au.currentTime=CHORUS};
   if(au.readyState>=1)seek();else au.addEventListener("loadedmetadata",seek,{once:true});
@@ -86,8 +88,10 @@ let ready=false,opened=false;
   await wait(2500);$("btn").classList.add("hot");
 })();
 addEventListener("click",()=>{if(!ready||opened)return;opened=true;$("btn").classList.add("hot");
-  playFromChorus().then(()=>$("song").classList.add("on")).catch(()=>{});
-  $("con").style.opacity=0;$("con").style.pointerEvents="none";$("love").classList.add("on");heart()});
+  const sound=playFromChorus().then(()=>$("song").classList.add("on")).catch(()=>{});
+  $("con").style.opacity=0;$("con").style.pointerEvents="none";$("love").classList.add("on");
+  // сердце ждёт первый звук, но не дольше 4 секунд
+  Promise.race([sound,wait(4000)]).then(()=>wait(300)).then(heart)});
 
 const words=[];
 function build(){
@@ -115,13 +119,14 @@ function order(){
     else d=Math.min(w.i,w.n-1-w.i);
     w.at=T+(d-1)*1300+Math.max(0,w.r-1)*270+(w.i%2)*90;
   }
+  for(const w of words)w.at*=SLOW;
 }
 const RED="#d13b3b";
 async function heart(){
   if(!words.length)build();
-  const end=Math.max(...words.map(w=>w.at))+1300;window.heartEnd=end;
+  const end=Math.max(...words.map(w=>w.at))+1900;window.heartEnd=end;
   for(let first=true;;first=false){
-    for(const w of words)w.a=w.t.animate([{opacity:0,fill:"#fff"},{opacity:1,fill:"#fff",offset:.3},{opacity:1,fill:"#fff",offset:.55},{opacity:1,fill:RED}],{duration:1300,delay:w.at,fill:"both"});
+    for(const w of words)w.a=w.t.animate([{opacity:0,fill:"#fff"},{opacity:1,fill:"#fff",offset:.3},{opacity:1,fill:"#fff",offset:.55},{opacity:1,fill:RED}],{duration:1900,delay:w.at,fill:"both"});
     await wait(end);
     if(first)caption();
     for(let i=0;i<(first?14:6);i++){const w=words[Math.random()*words.length|0];
