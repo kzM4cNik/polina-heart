@@ -70,7 +70,7 @@ tgReady();
 // Песня: до нажатия тишина, после нажатия сразу «love you, love you», дальше этот кусок по кругу
 const CHORUS=14.4;
 // Скорость сердца: больше число — медленнее появляется
-const SLOW=1.8;
+const SLOW=2.55;
 function playFromChorus(){
   const au=$("au"),seek=()=>{if(Math.abs(au.currentTime-CHORUS)>.05)au.currentTime=CHORUS};
   if(au.readyState>=1)seek();else au.addEventListener("loadedmetadata",seek,{once:true});
