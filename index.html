@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>кое-что важное 🤍</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="tgReady()"></script>
+<style>
+:root{--w:min(100vw,520px);--u:calc(var(--w)/480)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;overflow:hidden;color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none}
+.scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+.box{width:var(--w)}
+#con{font:500 calc(16.5*var(--u))/1.3 "Fira Code",Menlo,Consolas,monospace;white-space:nowrap}
+#con .box{padding:0 calc(19*var(--u))}
+.sys{color:#e0355a;text-shadow:0 0 10px #e0355a99;height:1.3em}
+.st{margin-top:calc(12*var(--u))}
+.ok{color:#4ade80;text-shadow:0 0 10px #4ade8099;opacity:0}
+.late{opacity:0;transition:opacity .5s}
+.late.on{opacity:1}
+.sec{margin-top:calc(39*var(--u));font-style:italic}
+#btn{margin-top:calc(27*var(--u));display:flex;align-items:center;gap:calc(14*var(--u));width:calc(279*var(--u));height:calc(49*var(--u));padding:0 calc(26*var(--u));font:inherit;font-weight:700;letter-spacing:.03em;color:#fff;background:#8f001f;border:1px solid #e0355a;border-radius:0;cursor:pointer;transition:background .4s,box-shadow .4s}
+#btn.hot,#btn:hover{background:#d8002f;box-shadow:0 0 14px #d8002f88}
+#btn svg{width:calc(18*var(--u));height:calc(20*var(--u));flex:none}
+.hint{margin-top:calc(24*var(--u));font-size:calc(14*var(--u));font-weight:400;color:#9a9a9a}
+#love{opacity:0;pointer-events:none;flex-direction:column}
+#love.on{opacity:1}
+#love svg{width:var(--w);display:block;overflow:visible}
+#love text{font-family:Arial,"Noto Sans","Noto Sans KR","Noto Sans SC","Noto Sans Thai","Noto Sans Devanagari",sans-serif;font-weight:700;text-anchor:middle;fill:#d13b3b;opacity:0}
+#cap{height:calc(84*var(--u));margin-top:calc(14*var(--u));text-align:center;font:500 calc(19*var(--u))/1.6 "Fira Code",Menlo,Consolas,monospace;white-space:pre-line;text-shadow:0 0 12px #e0355a}
+#cap b{color:#ff4d6d;font-weight:700;font-size:calc(24*var(--u))}
+</style>
+</head>
+<body>
+<div id="con" class="scr"><div class="box">
+<div class="sys" id="sys"></div>
+<div class="st">[status] <span class="ok" id="ok">READY</span></div>
+<div class="sec late">&gt; Секретное сообщение для тебя, открой его</div>
+<div class="late"><button id="btn" type="button"><svg viewBox="0 0 18 20" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="9" width="14" height="10" rx="2"/><path d="M5 9V6a4 4 0 0 1 8 0v3"/></svg>СЕКРЕТНОЕ СООБЩЕНИЕ</button></div>
+<div class="hint late">(или просто нажми в любом месте)</div>
+</div></div>
+<div id="love" class="scr"><svg id="h" viewBox="0 45 592 500" role="img" aria-label="Сердце из слов «я тебя люблю» на разных языках"></svg><div id="cap" aria-live="polite"></div></div>
+<script>
+// Подпись под сердцем: меняй здесь
+const CAPTION=["Любимой жене","Полиночка моя :3"];
+// Ряды сердца: [слово, x, ширина]
+const ROWS=[[["Ich liebe dich",80,87],["Ti amo",180,36],["Σ' αγαπώ",374,52],["Te amo",469,39]],[["愛してる",56,47],["Aku cinta kamu",142,102],["Anh yêu em",343,58],["Ik hou van jou",418,69],["사랑해",508,27]],[["ฉันรักเธอ",32,48],["Te amo",104,43],["Je t'aime",168,43],["사랑해",234,26],["Seni seviyorum",327,93],["Ti amo",449,37],["사랑해",516,36]],[["Jag älskar dig",20,77],["मैं तुमसे प्यार करता हूँ",123,96],["我爱你",244,28],["Ich liebe dich",313,65],["Я тебе кохаю",388,66],["ฉันรักเธอ",466,52],["사랑해",533,33]],[["मैं तुमसे प्यार करता हूँ",8,96],["Eu te amo",113,66],["我爱你",191,39],["ฉันรักเธอ",244,38],["Te amo",310,43],["Ik hou van jou",363,78],["Seni seviyorum",451,75],["我爱你",540,35]],[["Я тебя люблю",12,89],["Eu te amo",119,55],["Te amo",193,34],["I love you",242,47],["Я тебя люблю",304,72],["Aku cinta kamu",385,94],["Seni seviyorum",489,94]],[["ฉันรักเธอ",8,43],["Jag älskar dig",64,68],["Ich liebe dich",141,87],["Σ' αγαπώ",239,45],["Ik hou van jou",292,78],["Σ' αγαπώ",382,56],["I love you",449,58],["Eu te amo",518,66]],[["मैं तुमसे प्यार करता हूँ",4,99],["사랑해",112,36],["Я тебе кохаю",162,66],["Kocham cię",238,77],["Ich liebe dich",326,64],["我爱你",403,33],["Anh yêu em",448,57],["Ich liebe dich",516,64]],[["Я тебе кохаю",16,66],["Я тебя люблю",97,89],["Je t'aime",201,49],["사랑해",265,35],["Σ' αγαπώ",316,46],["Ik hou van jou",376,92],["Jag älskar dig",481,92]],[["Je t'aime",27,58],["Te amo",94,40],["Σ' αγαπώ",142,52],["愛してる",207,47],["사랑해",270,26],["Ik hou van jou",305,68],["ฉันรักเธอ",380,44],["Aku cinta kamu",432,93],["我爱你",534,28]],[["Σ' αγαπώ",36,58],["Jag älskar dig",105,67],["I love you",181,46],["Je t'aime",236,49],["Kocham cię",295,65],["Te amo",371,43],["Eu te amo",425,66],["ฉันรักเธอ",502,48]],[["Seni seviyorum",56,94],["ฉันรักเธอ",158,52],["I love you",217,45],["Aku cinta kamu",271,75],["사랑해",356,32],["Je t'aime",400,43],["Ti amo",452,37],["ฉันรักเธอ",498,38]],[["사랑해",70,30],["Aku cinta kamu",109,102],["Te amo",222,43],["Ti amo",275,37],["Σ' αγαπώ",319,62],["Eu te amo",388,48],["Seni seviyorum",445,75]],[["사랑해",92,34],["Ti amo",138,40],["Ich liebe dich",186,73],["ฉันรักเธอ",269,37],["Σ' αγαπώ",316,45],["愛してる",373,47],["Kocham cię",436,64]],[["Я тебе кохаю",113,83],["Te amo",208,44],["사랑해",264,32],["Ti amo",309,37],["I love you",356,57],["Eu te amo",423,55]],[["Ti amo",134,37],["我爱你",186,29],["Σ' αγαπώ",231,45],["Ich liebe dich",289,87],["Anh yêu em",390,66]],[["Kocham cię",157,71],["Ich liebe dich",238,80],["愛してる",332,38],["Te amo",388,44]],[["Ik hou van jou",180,77],["Ti amo",282,32],["Anh yêu em",338,72]],[["Ti amo",205,41],["愛してる",262,34],["Anh yêu em",314,72]],[["Ich liebe dich",228,87],["Ti amo",326,37]],[["Ti amo",246,36],["Je t'aime",294,48]],[["사랑해",278,32]],[["사랑해",282,26]]];
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
+function tgReady(){const t=window.Telegram&&Telegram.WebApp;if(!t)return;try{t.ready();t.expand();t.setHeaderColor("#000000");t.setBackgroundColor("#000000");t.disableVerticalSwipes&&t.disableVerticalSwipes()}catch(e){}}
+
+let ready=false,opened=false;
+(async()=>{
+  try{await Promise.race([document.fonts.load('500 16px "Fira Code"','[сt'),wait(1200)])}catch(e){}
+  await wait(400);
+  const s="[system] Initializing heart.PROTOCOL_v2.0...";
+  for(let i=1;i<=s.length;i++){$("sys").textContent=s.slice(0,i);await wait(32)}
+  await wait(150);$("ok").style.opacity=1;await wait(200);
+  document.querySelectorAll(".late").forEach(e=>e.classList.add("on"));ready=true;
+  await wait(2500);$("btn").classList.add("hot");
+})();
+addEventListener("click",()=>{if(!ready||opened)return;opened=true;$("btn").classList.add("hot");
+  $("con").style.opacity=0;$("con").style.pointerEvents="none";$("love").classList.add("on");heart()});
+
+const words=[];
+function build(){
+  const svg=$("h"),NS="http://www.w3.org/2000/svg";
+  ROWS.forEach((row,r)=>row.forEach(([w,x,width],i)=>{
+    const t=document.createElementNS(NS,"text");t.textContent=w;t.setAttribute("x",x+width/2);t.setAttribute("y",65+r*21.1);
+    t.style.fontSize="10px";svg.append(t);
+    // подгоняем размер, чтобы на любом телефоне раскладка была одинаковой
+    const real=t.getComputedTextLength()||width;t.style.fontSize=Math.max(8,Math.min(14.5,10*width/real))+"px";
+    words.push({t,r,i,n:row.length});
+  }));
+  order();
+}
+// Порядок: сначала контур от ложбинки по кругу, потом заливка слоями внутрь
+function order(){
+  const split=[2,2,4,3,4,4],g=(r,i)=>words.find(w=>w.r===r&&w.i===i),L=ROWS.length,path=[];
+  for(let r=5;r>=0;r--)path.push(g(r,split[r]));
+  for(let r=0;r<L;r++)path.push(g(r,ROWS[r].length-1));
+  for(let r=L-1;r>=0;r--)path.push(g(r,0));
+  for(let r=0;r<6;r++)path.push(g(r,split[r]-1));
+  let k=0;for(const w of path)if(w.at===undefined)w.at=100*k++;
+  const T=100*k-300;
+  for(const w of words)if(w.at===undefined){
+    let d;if(w.r<6){const left=w.i<split[w.r],a=left?w.i:w.i-split[w.r],m=left?split[w.r]:w.n-split[w.r];d=Math.min(a,m-1-a)}
+    else d=Math.min(w.i,w.n-1-w.i);
+    w.at=T+(d-1)*1300+Math.max(0,w.r-1)*270+(w.i%2)*90;
+  }
+}
+const RED="#d13b3b";
+async function heart(){
+  if(!words.length)build();
+  const end=Math.max(...words.map(w=>w.at))+1300;
+  for(let first=true;;first=false){
+    for(const w of words)w.a=w.t.animate([{opacity:0,fill:"#fff"},{opacity:1,fill:"#fff",offset:.3},{opacity:1,fill:"#fff",offset:.55},{opacity:1,fill:RED}],{duration:1300,delay:w.at,fill:"both"});
+    await wait(end);
+    if(first)caption();
+    for(let i=0;i<(first?14:6);i++){const w=words[Math.random()*words.length|0];
+      w.t.animate([{fill:RED},{fill:"#fff"},{fill:RED}],{duration:900});await wait(420)}
+    await Promise.all(words.map(w=>w.t.animate([{opacity:1},{opacity:0}],{duration:900,fill:"forwards"}).finished));
+    words.forEach(w=>w.t.getAnimations().forEach(a=>a.cancel()));
+    await wait(900);
+  }
+}
+async function caption(){
+  const c=$("cap");c.textContent="";
+  const a=document.createElement("span"),b=document.createElement("b");c.append(a,"\n",b);
+  for(const ch of CAPTION[0]){a.textContent+=ch;await wait(70)}
+  await wait(300);
+  for(const ch of CAPTION[1]){b.textContent+=ch;await wait(90)}
+}
+</script>
+</body>
+</html>
